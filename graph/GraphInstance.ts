@@ -324,6 +324,11 @@ export class Graph {
    * Draws graph with entries to Canvas Context
    */
   public draw() {
+    // Destroy & re-initialize the Canvas Instance so that no
+    //  previous graph data is carried over into this draw
+    CanvasInstance.destroy();
+    CanvasInstance.init(this._options.width, this._options.height);
+
     const { r, g, b, a } = this._options.backgroundColor;
     background(r, g, b, a);
     
