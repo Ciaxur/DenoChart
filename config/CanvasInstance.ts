@@ -38,6 +38,13 @@ export class CanvasInstance {
     return this._ctx;
   }
   
+  /**
+   * Destroys the current Canvas Instance
+   */
+  public static destroy() {
+    this._canvas = null;
+    this._ctx    = null;
+  }
   public static get WIDTH(): number {
     return this._WIDTH;
   }
